@@ -1,7 +1,6 @@
 import { Search, Bell } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import vaneImage from "@/assets/vane.jpeg";
 
 export default function Header() {
   return (
@@ -36,7 +35,6 @@ export default function Header() {
             </p>
           </div>
           <Avatar className="w-10 h-10 border-2 border-white shadow-sm">
-            {/*<AvatarImage src={vaneImage} alt="Dra. Vanessa" />*/}
             <AvatarImage
               src="https://i.pravatar.cc/150?u=dra-vanessa"
               alt="Dra. Vanessa"
