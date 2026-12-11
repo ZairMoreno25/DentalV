@@ -1,0 +1,34 @@
+{
+  "name": "dentalv-backend",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.12.0"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=.env.local --watch src/server.ts",
+    "build": "tsc --project tsconfig.json",
+    "start": "node dist/server.js",
+    "test": "node --test \"test/unit/**/*.test.ts\"",
+    "test:integration": "node --env-file=.env.test --test \"test/integration/**/*.test.ts\"",
+    "db:check": "node --env-file=.env.local scripts/database.ts check development",
+    "db:check:test": "node --env-file=.env.test scripts/database.ts check test",
+    "db:migrate": "node --env-file=.env.local scripts/database.ts migrate development",
+    "db:migrate:test": "node --env-file=.env.test scripts/database.ts migrate test",
+    "db:seed": "node --env-file=.env.local scripts/seed.ts development",
+    "db:seed:test": "node --env-file=.env.test scripts/seed.ts test",
+    "db:seed:credentials:test": "node --env-file=.env.test scripts/seed.ts test --credentials"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/rate-limit": "^11.3.0",
+    "fastify": "^5.12.8",
+    "node-pg-migrate": "^8.0.0",
+    "pg": "^8.16.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.15.0",
+    "typescript": "~6.0.2"
+  }
+}

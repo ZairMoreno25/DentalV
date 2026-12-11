@@ -9,14 +9,14 @@ const navItems = [
   { name: "Clínicas", path: "/clinicas", icon: Building2 },
 ]
 
-export default function Sidebar() {
+export default function Sidebar({ compactOnMobile = false }: { compactOnMobile?: boolean }) {
   const location = useLocation()
 
   return (
-    <div className="w-[260px] h-screen border-r bg-white flex flex-col justify-between shrink-0">
+    <div className={cn("flex shrink-0 flex-col justify-between border-r bg-white", compactOnMobile ? "w-full border-b md:h-dvh md:w-[260px] md:border-b-0" : "h-dvh w-[260px]")}>
       <div>
         {/* Logo */}
-        <div className="flex items-center gap-3 px-6 py-8">
+        <div className={cn("flex items-center gap-3 px-6 py-8", compactOnMobile && "hidden md:flex")}>
           <div className="w-10 h-10 bg-blue-600 rounded-xl flex items-center justify-center text-white font-bold text-xl">
             {/* Tooth icon placeholder */}
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M10 21V11"/><path d="M14 21V11"/><path d="M12 21a4 4 0 0 1-4-4V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v11a4 4 0 0 1-4 4Z"/></svg>
@@ -28,15 +28,17 @@ export default function Sidebar() {
         </div>
 
         {/* Navigation */}
-        <nav className="mt-2 flex flex-col gap-1 px-4">
+        <nav aria-label="Navegación principal" className={cn("mt-2 flex flex-col gap-1 px-4", compactOnMobile && "mt-0 flex-row overflow-x-auto px-2 py-1 md:mt-2 md:flex-col md:px-4 md:py-0")}>
           {navItems.map((item) => {
             const isActive = location.pathname.startsWith(item.path)
             return (
               <Link
                 key={item.name}
                 to={item.path}
+                aria-current={isActive ? "location" : undefined}
                 className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                  compactOnMobile && "shrink-0 gap-2 px-3 md:gap-3 md:px-4",
                   isActive 
                     ? "bg-blue-50 text-blue-600" 
                     : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
@@ -51,7 +53,7 @@ export default function Sidebar() {
       </div>
 
       {/* Bottom section */}
-      <div className="p-4 border-t">
+      <div className={cn("border-t p-4", compactOnMobile && "hidden md:block")}>
         <Link
           to="/ajustes"
           className={cn(
